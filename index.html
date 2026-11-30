@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bc-faktura-ai demo</title>
+  <meta name="description" content="Se hvordan en leverandørfaktura bliver læst, kontrolleret og lavet til en købsfakturakladde i Business Central. Demo med opdigtede data.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">bc-faktura-ai · demo</p>
+      <h1>Fra leverandørfaktura til kladde i Business Central</h1>
+      <p class="lead">Vælg en faktura og se, hvad værktøjet gør med den: læser den, regner den efter,
+        finder kreditor og kontering og laver en kladde, som bogholderen godkender.</p>
+      <p class="note">Demoen kører helt i din browser mod en opdigtet Business Central med
+        dansk demodata. Intet bliver sendt nogen steder hen.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="pick-h">
+      <h2 id="pick-h"><span class="step-no">1</span> Vælg en faktura</h2>
+      <div id="samples" class="samples"></div>
+      <label id="drop" class="drop" tabindex="0">
+        <input id="file" type="file" accept=".xml,application/xml,text/xml" hidden>
+        <strong>Eller brug din egen e-faktura</strong>
+        <span>Træk en OIOUBL- eller Peppol-XML hertil, eller klik for at vælge.
+          Den læses kun i din browser.</span>
+      </label>
+    </section>
+
+    <section id="work" class="work" aria-live="polite" hidden>
+      <div class="panel doc">
+        <h2><span class="step-no">2</span> Fakturaen</h2>
+        <div id="doc"></div>
+      </div>
+      <div class="panel result">
+        <h2><span class="step-no">3</span> Det gør værktøjet</h2>
+        <ol id="steps" class="steps"></ol>
+        <div id="result"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="bc-h" class="panel bc">
+      <div class="bc-head">
+        <h2 id="bc-h"><span class="step-no">4</span> Business Central (demo): købsfakturaer</h2>
+        <button id="reset" class="ghost" type="button">Nulstil demo</button>
+      </div>
+      <div class="table-scroll">
+        <table id="bc-table">
+          <thead><tr><th>Nr.</th><th>Kreditor</th><th>Leverandørens fakturanr.</th>
+            <th>Dato</th><th class="num">Beløb inkl. moms</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel how">
+      <h2>Sådan er det i virkeligheden</h2>
+      <ul>
+        <li>PDF-fakturaer læses af en sprogmodel. Den kan køre lokalt via Ollama, så fakturaerne
+          aldrig forlader virksomheden. I demoen vises den aflæsning, modellerne gav i testen.</li>
+        <li>E-fakturaer (OIOUBL og Peppol) læses direkte uden AI, også i demoen her.</li>
+        <li>Værktøjet taler med Business Central via det officielle API og opretter kun kladder.
+          Det bogfører aldrig selv.</li>
+      </ul>
+      <p>Programmet kan tilpasses den enkelte virksomheds Business Central.
+        <a href="https://www.linkedin.com/in/c-christian-b65a1b246/">Skriv til mig på LinkedIn</a>,
+        hvis det er interessant for jer.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Lavet af Chanthuru Christian. Alle firmaer, CVR-numre og beløb er opdigtede.</footer>
+
+  <script src="demo-data.js"></script>
+  <script src="engine.js"></script>
+  <script src="ubl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
