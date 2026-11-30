@@ -5,23 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>bc-faktura-ai demo</title>
   <meta name="description" content="Se hvordan en leverandørfaktura bliver læst, kontrolleret og lavet til en købsfakturakladde i Business Central. Demo med opdigtede data.">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+  <div class="bar-top">
+    <div class="wrap bar-row">
+      <span class="brand">bc-faktura-ai</span>
+      <span class="tag-demo">Demo</span>
+      <span class="bar-note">Opdigtede data. Kører kun i din browser.</span>
+    </div>
+  </div>
   <header class="top">
     <div class="wrap">
-      <p class="eyebrow">bc-faktura-ai · demo</p>
-      <h1>Fra leverandørfaktura til kladde i Business Central</h1>
-      <p class="lead">Vælg en faktura og se, hvad værktøjet gør med den: læser den, regner den efter,
-        finder kreditor og kontering og laver en kladde, som bogholderen godkender.</p>
-      <p class="note">Demoen kører helt i din browser mod en opdigtet Business Central med
-        dansk demodata. Intet bliver sendt nogen steder hen.</p>
+      <div class="hero">
+        <h1>Fra leverandørfaktura til kladde i Business Central</h1>
+        <p class="lead">Vælg en faktura og se, hvad værktøjet gør med den: læser den, regner den
+          efter, finder kreditor og kontering og laver en kladde, som bogholderen godkender.</p>
+        <p class="note">Demoen kører helt i din browser mod en opdigtet Business Central med
+          dansk demodata. Intet bliver sendt nogen steder hen.</p>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
     <section aria-labelledby="pick-h">
-      <h2 id="pick-h"><span class="step-no">1</span> Vælg en faktura</h2>
+      <h2 id="pick-h"><span class="step-no">01</span> Vælg en faktura</h2>
       <div id="samples" class="samples"></div>
       <label id="drop" class="drop" tabindex="0">
         <input id="file" type="file" accept=".xml,application/xml,text/xml" hidden>
@@ -33,11 +43,11 @@
 
     <section id="work" class="work" aria-live="polite" hidden>
       <div class="panel doc">
-        <h2><span class="step-no">2</span> Fakturaen</h2>
+        <h2><span class="step-no">02</span> Fakturaen</h2>
         <div id="doc"></div>
       </div>
       <div class="panel result">
-        <h2><span class="step-no">3</span> Det gør værktøjet</h2>
+        <h2><span class="step-no">03</span> Det gør værktøjet</h2>
         <ol id="steps" class="steps"></ol>
         <div id="result"></div>
       </div>
@@ -45,7 +55,7 @@
 
     <section aria-labelledby="bc-h" class="panel bc">
       <div class="bc-head">
-        <h2 id="bc-h"><span class="step-no">4</span> Business Central (demo): købsfakturaer</h2>
+        <h2 id="bc-h"><span class="step-no">04</span> Business Central (demo): købsfakturaer</h2>
         <button id="reset" class="ghost" type="button">Nulstil demo</button>
       </div>
       <div class="table-scroll">
@@ -72,7 +82,7 @@
     </section>
   </main>
 
-  <footer class="wrap foot">Lavet af Chanthuru Christian. Alle firmaer, CVR-numre og beløb er opdigtede.</footer>
+  <footer class="foot"><div class="wrap">Lavet af Chanthuru Christian. Alle firmaer, CVR-numre og beløb er opdigtede.</div></footer>
 
   <script src="demo-data.js?v=2"></script>
   <script src="engine.js?v=2"></script>
