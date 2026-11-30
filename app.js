@@ -101,8 +101,7 @@
     } else {
       try {
         const xml = await (await fetch(url)).text();
-        showXml(xml, sample.file);
-        await process(window.parseUbl(xml));
+        await showAndProcessXml(xml, sample.file);
       } catch (err) {
         showError(err);
       }
@@ -116,13 +115,20 @@
         "sprogmodellen, som kører i det rigtige program."));
       return;
     }
-    const xml = await file.text();
-    showXml(xml, file.name);
+    await showAndProcessXml(await file.text(), file.name);
+  }
+
+  async function showAndProcessXml(xml, name) {
+    let invoice = null;
     try {
-      await process(window.parseUbl(xml));
+      invoice = window.parseUbl(xml);
     } catch (err) {
+      showXml(xml, name, null);
       showError(err);
+      return;
     }
+    showXml(xml, name, invoice);
+    await process(invoice);
   }
 
   // ---- left panel: the document ----------------------------------------------
@@ -136,12 +142,42 @@
                 text: "Åbn PDF'en i et nyt vindue" }));
   }
 
-  function showXml(xml, name) {
+  // An e-invoice is data, so draw it as a readable invoice and keep the XML one click away.
+  function showXml(xml, name, inv) {
     $("#work").hidden = false;
-    $("#doc").replaceChildren(
-      el("p", { class: "reason", text: `${name}: en e-faktura er data, ikke et billede. ` +
-        "Derfor kan den læses præcist uden AI." }),
+    const raw = el("details", { class: "raw" },
+      el("summary", { text: "Vis selve XML-filen" }),
       el("pre", { text: xml.length > 20000 ? xml.slice(0, 20000) + "\n…" : xml }));
+    const intro = el("p", { class: "reason", text: `${name} er en e-faktura. Den er data og ` +
+      "ikke et billede, så den kan læses præcist uden AI. Herunder er den vist som en faktura." });
+    if (!inv) {
+      raw.open = true;
+      $("#doc").replaceChildren(intro, raw);
+      return;
+    }
+    const sheet = el("div", { class: "sheet" },
+      el("div", { class: "sheet-head" },
+        el("div", {}, el("strong", { text: inv.vendor_name }),
+           el("div", { text: inv.vendor_cvr ? `CVR-nr. ${inv.vendor_cvr}` : "Intet CVR-nr." })),
+        el("div", { class: "sheet-meta" },
+          el("strong", { text: "FAKTURA" }),
+          el("div", { text: `Nr. ${inv.invoice_number}` }),
+          el("div", { text: `Dato ${inv.invoice_date}` }),
+          inv.due_date ? el("div", { text: `Forfald ${inv.due_date}` }) : null)),
+      el("table", {},
+        el("thead", {}, el("tr", {},
+          el("th", { text: "Beskrivelse" }), el("th", { class: "num", text: "Antal" }),
+          el("th", { class: "num", text: "Á pris" }), el("th", { class: "num", text: "Beløb" }))),
+        el("tbody", {}, inv.lines.map((l) => el("tr", {},
+          el("td", { text: l.description }),
+          el("td", { class: "num", text: kr(l.quantity) }),
+          el("td", { class: "num", text: kr(l.unit_price) }),
+          el("td", { class: "num", text: kr(l.line_amount) }))))),
+      el("dl", { class: "sheet-total" },
+        el("dt", { text: "Subtotal" }), el("dd", { text: kr(inv.subtotal) }),
+        el("dt", { text: "Moms" }), el("dd", { text: kr(inv.vat_amount) }),
+        el("dt", { text: `Total ${inv.currency}` }), el("dd", { text: kr(inv.total) })));
+    $("#doc").replaceChildren(intro, sheet, raw);
   }
 
   function showError(err) {

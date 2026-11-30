@@ -144,6 +144,18 @@ tr.new { animation: flash 2s ease-out; }
 .foot { color: var(--muted); font-size: 0.85rem; padding: 28px 16px 40px; }
 .error-box { background: var(--error-soft); color: var(--error); padding: 12px; border-radius: 8px; }
 
+.sheet { border: 1px solid var(--line); border-radius: 6px; padding: 16px; background: var(--surface); font-size: 0.88rem; }
+.sheet-head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+.sheet-head strong { font-size: 1rem; }
+.sheet-meta { text-align: right; }
+.sheet-meta strong { letter-spacing: 0.08em; }
+.sheet-total { display: grid; grid-template-columns: 1fr max-content; gap: 2px 16px; margin: 12px 0 0; }
+.sheet-total dt { text-align: right; color: var(--muted); }
+.sheet-total dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.sheet-total dt:last-of-type, .sheet-total dd:last-of-type { font-weight: 700; color: var(--text); }
+.raw { margin-top: 12px; }
+.raw summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; }
+
 @media (prefers-reduced-motion: reduce) {
   .steps li, tr.new { transition: none; animation: none; }
 }
